@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>TheDustinMac | Anxiety Coach – Denver, CO</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Mulish:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #fefcf9;
+    --dark: #1a1208;
+    --amber: #d97706;
+    --amber-light: #f59e0b;
+    --amber-pale: #fffbeb;
+    --amber-border: rgba(217,119,6,0.15);
+    --charcoal: #292118;
+    --muted: #927f5e;
+    --soft: #f5efe4;
+    --card: #ffffff;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Mulish', sans-serif; background: var(--bg); color: var(--dark); overflow-x: hidden; }
+
+  /* TEXTURE */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Ccircle fill='%23d97706' fill-opacity='0.025' cx='20' cy='20' r='1'/%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 20px 52px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(254,252,249,0.9); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--amber-border);
+  }
+  .logo { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--dark); letter-spacing: -0.5px; }
+  .logo span { color: var(--amber); }
+  .nav-links { display: flex; gap: 36px; align-items: center; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.83rem; font-weight: 600; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--dark); }
+  .nav-cta { background: var(--dark) !important; color: white !important; padding: 10px 24px; border-radius: 50px; font-size: 0.82rem !important; }
+  .nav-cta:hover { background: var(--charcoal) !important; }
+
+  /* HERO */
+  .hero-wrap { position: relative; z-index: 1; overflow: hidden; }
+  .hero-bg-shape {
+    position: absolute; top: -100px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(ellipse, rgba(217,119,6,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .hero {
+    max-width: 1200px; margin: 0 auto;
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    padding: 130px 52px 90px;
+    gap: 60px;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.6s 0.2s forwards;
+  }
+  .kicker-pill {
+    background: var(--amber-pale); border: 1px solid var(--amber-border);
+    border-radius: 50px; padding: 6px 16px;
+    font-size: 0.75rem; font-weight: 700; color: var(--amber); letter-spacing: 0.5px;
+  }
+  .kicker-loc { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    font-weight: 800; line-height: 1.0; letter-spacing: -2px;
+    margin-bottom: 26px;
+    opacity: 0; animation: fadeUp 0.6s 0.4s forwards;
+  }
+  .hero h1 .block-accent {
+    display: inline-block;
+    background: var(--dark); color: white;
+    padding: 2px 16px; border-radius: 6px;
+    margin: 0 4px;
+  }
+  .hero p {
+    font-size: 1rem; line-height: 1.8; color: var(--muted);
+    margin-bottom: 42px; max-width: 460px;
+    opacity: 0; animation: fadeUp 0.6s 0.6s forwards;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s 0.8s forwards; }
+  .btn-dark {
+    background: var(--dark); color: white;
+    padding: 15px 34px; border-radius: 50px;
+    font-weight: 700; font-size: 0.88rem; text-decoration: none;
+    transition: all 0.2s; display: inline-block; letter-spacing: 0.2px;
+  }
+  .btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,18,8,0.15); }
+  .btn-ring {
+    border: 1.5px solid var(--amber-border); color: var(--muted);
+    padding: 15px 34px; border-radius: 50px;
+    font-weight: 600; font-size: 0.88rem; text-decoration: none;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-ring:hover { border-color: var(--amber); color: var(--amber); transform: translateY(-2px); }
+
+  .proof-strip {
+    display: flex; align-items: center; gap: 28px; margin-top: 52px;
+    opacity: 0; animation: fadeUp 0.6s 1s forwards;
+  }
+  .proof-item { display: flex; align-items: center; gap: 8px; }
+  .proof-icon { font-size: 1.1rem; }
+  .proof-text { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+  .proof-sep { width: 4px; height: 4px; background: var(--amber-border); border-radius: 50%; }
+
+  /* HERO CARD */
+  .hero-visual { opacity: 0; animation: fadeIn 0.8s 0.5s forwards; }
+  .id-card {
+    background: var(--dark); border-radius: 20px; padding: 0; overflow: hidden;
+    box-shadow: 0 32px 64px rgba(26,18,8,0.15);
+  }
+  .id-top {
+    background: linear-gradient(135deg, var(--amber) 0%, #b45309 100%);
+    padding: 28px 28px 20px;
+    position: relative; overflow: hidden;
+  }
+  .id-top::before {
+    content: 'DM'; font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 8rem; color: rgba(255,255,255,0.06);
+    position: absolute; right: -10px; top: -20px; line-height: 1;
+    pointer-events: none;
+  }
+  .id-avatar {
+    width: 72px; height: 72px; border-radius: 14px;
+    background: rgba(255,255,255,0.2);
+    border: 2px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 1.6rem; font-weight: 800; color: white;
+    margin-bottom: 14px;
+  }
+  .id-name { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: white; letter-spacing: -0.5px; }
+  .id-role { font-size: 0.78rem; color: rgba(255,255,255,0.7); margin-top: 3px; font-weight: 500; }
+  .id-body { padding: 22px 28px; }
+  .id-stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+  .id-stat { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 12px 14px; }
+  .id-stat-val { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--amber-light); }
+  .id-stat-label { font-size: 0.68rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.8px; margin-top: 2px; }
+  .slot-head { font-size: 0.68rem; font-weight: 700; color: rgba(255,255,255,0.3); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 10px; }
+  .id-slot { display: flex; justify-content: space-between; align-items: center; padding: 9px 12px; border-radius: 8px; margin-bottom: 7px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); font-size: 0.8rem; }
+  .id-slot-time { color: rgba(255,255,255,0.7); font-weight: 500; }
+  .id-open { color: var(--amber-light); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; }
+  .id-full { color: rgba(255,255,255,0.25); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.8px; }
+
+  /* STORY */
+  .story-section {
+    position: relative; z-index: 1;
+    padding: 100px 52px;
+    background: var(--soft);
+    border-top: 1px solid var(--amber-border);
+  }
+  .story-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .story-label { font-size: 0.72rem; font-weight: 700; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .story-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -1px; line-height: 1.05; margin-bottom: 22px; }
+  .story-text { font-size: 0.95rem; line-height: 1.85; color: var(--muted); margin-bottom: 18px; }
+  .story-points { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+  .story-point { display: flex; align-items: flex-start; gap: 12px; font-size: 0.88rem; color: #6b5c42; line-height: 1.55; }
+  .sp-bullet { width: 20px; height: 20px; background: var(--amber-pale); border: 1px solid var(--amber-border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; color: var(--amber); flex-shrink: 0; margin-top: 2px; }
+  .story-right { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .story-card { background: white; border-radius: 14px; padding: 24px 20px; border: 1px solid var(--amber-border); }
+  .story-card-icon { font-size: 1.6rem; margin-bottom: 10px; }
+  .story-card h4 { font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700; margin-bottom: 6px; letter-spacing: -0.3px; }
+  .story-card p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+  /* SERVICES */
+  .services-section {
+    position: relative; z-index: 1;
+    padding: 100px 52px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .section-label { font-size: 0.72rem; font-weight: 700; color: var(--amber); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -1px; line-height: 1.05; margin-bottom: 14px; }
+  .section-sub { color: var(--muted); max-width: 460px; line-height: 1.75; margin-bottom: 52px; font-size: 0.95rem; }
+  .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .svc-card {
+    background: white; border-radius: 16px; padding: 32px 26px;
+    border: 1.5px solid var(--amber-border);
+    transition: all 0.2s; position: relative; overflow: hidden;
+  }
+  .svc-card::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--amber), var(--amber-light));
+    transform: scaleX(0); transition: transform 0.2s; transform-origin: left;
+  }
+  .svc-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(217,119,6,0.08); }
+  .svc-card:hover::after { transform: scaleX(1); }
+  .svc-num { font-family: 'Syne', sans-serif; font-size: 0.68rem; font-weight: 700; color: var(--amber); letter-spacing: 2px; margin-bottom: 16px; }
+  .svc-card h3 { font-family: 'Syne', sans-serif; font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; letter-spacing: -0.3px; }
+  .svc-card p { font-size: 0.84rem; color: var(--muted); line-height: 1.65; margin-bottom: 22px; }
+  .svc-price { font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 800; color: var(--dark); letter-spacing: -0.5px; }
+  .svc-price span { font-family: 'Mulish', sans-serif; font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+
+  /* BOOKING */
+  .booking-section {
+    position: relative; z-index: 1;
+    background: var(--dark); padding: 100px 52px;
+  }
+  .booking-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .booking-left { color: white; }
+  .booking-left .section-label { color: var(--amber-light); }
+  .booking-left h2 { font-family: 'Syne', sans-serif; font-size: clamp(2rem, 3.5vw, 2.8rem); font-weight: 800; letter-spacing: -1px; line-height: 1.05; margin-bottom: 18px; margin-top: 12px; color: white; }
+  .booking-left p { color: rgba(255,255,255,0.5); line-height: 1.75; margin-bottom: 32px; font-size: 0.95rem; }
+  .perks { display: flex; flex-direction: column; gap: 13px; }
+  .perk { display: flex; align-items: center; gap: 12px; font-size: 0.87rem; color: rgba(255,255,255,0.6); }
+  .perk-dot { width: 7px; height: 7px; background: var(--amber); border-radius: 50%; flex-shrink: 0; }
+
+  .booking-form { background: var(--bg); border-radius: 20px; padding: 40px 36px; }
+  .booking-form h3 { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; margin-bottom: 4px; letter-spacing: -0.5px; }
+  .booking-form .sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 28px; }
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--muted); margin-bottom: 7px; letter-spacing: 0.8px; text-transform: uppercase; }
+  .form-group input, .form-group select {
+    width: 100%; background: white; border: 1.5px solid var(--amber-border);
+    border-radius: 10px; padding: 12px 14px; color: var(--dark);
+    font-family: 'Mulish', sans-serif; font-size: 0.88rem; outline: none; transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus, .form-group select:focus { border-color: var(--amber); }
+  .form-group select option { background: white; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .submit-btn {
+    width: 100%; background: var(--dark); color: white; border: none;
+    border-radius: 50px; padding: 15px; font-family: 'Syne', sans-serif;
+    font-size: 0.92rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    margin-top: 8px; letter-spacing: -0.2px;
+  }
+  .submit-btn:hover { background: var(--charcoal); box-shadow: 0 8px 24px rgba(26,18,8,0.2); transform: translateY(-1px); }
+  .form-note { font-size: 0.73rem; color: var(--muted); text-align: center; margin-top: 10px; }
+  .success-msg {
+    display: none; background: rgba(217,119,6,0.06); border: 1px solid var(--amber-border);
+    border-radius: 10px; padding: 14px; text-align: center; color: var(--amber);
+    font-weight: 600; margin-top: 14px; font-size: 0.88rem;
+  }
+
+  /* REVIEWS */
+  .reviews-section {
+    position: relative; z-index: 1;
+    padding: 100px 52px; max-width: 1100px; margin: 0 auto;
+  }
+  .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .rev-card { background: white; border-radius: 16px; padding: 28px; border: 1px solid var(--amber-border); transition: all 0.2s; }
+  .rev-card:hover { box-shadow: 0 12px 32px rgba(217,119,6,0.07); transform: translateY(-3px); }
+  .stars { color: var(--amber); font-size: 0.88rem; letter-spacing: 2px; margin-bottom: 14px; }
+  .rev-card p { font-size: 0.87rem; color: #7a6a50; line-height: 1.72; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .rev-av { width: 38px; height: 38px; background: var(--amber-pale); border: 1px solid var(--amber-border); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.78rem; color: var(--amber); }
+  .rev-name { font-size: 0.87rem; font-weight: 700; }
+  .rev-loc { font-size: 0.73rem; color: var(--muted); }
+
+  /* FOOTER */
+  footer {
+    position: relative; z-index: 1;
+    background: var(--charcoal); padding: 48px 52px 36px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;
+  }
+  footer .logo { color: white; }
+  footer .logo span { color: var(--amber-light); }
+  footer p { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 0.78rem; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--amber-light); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .hero { grid-template-columns: 1fr; padding: 110px 20px 60px; }
+    .hero-visual { display: none; }
+    .story-inner, .booking-inner { grid-template-columns: 1fr; gap: 40px; }
+    .story-right { grid-template-columns: 1fr 1fr; }
+    .svc-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .services-section, .booking-section, .reviews-section, .story-section { padding: 70px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 36px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">The<span>Dustin</span>Mac</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Book Now</a>
+    <a href="#booking" class="nav-cta">Free Session</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero-wrap">
+  <div class="hero-bg-shape"></div>
+  <div class="hero">
+    <div>
+      <div class="hero-kicker">
+        <span class="kicker-pill">Anxiety Coach</span>
+        <span class="kicker-loc">📍 Denver, CO</span>
+      </div>
+      <h1>Stop Surviving.<br/>Start <span class="block-accent">Living.</span></h1>
+      <p>Dustin Mac helps people in Denver break the cycle of anxiety with practical, no-nonsense coaching — so you can stop overthinking and finally move forward with confidence.</p>
+      <div class="hero-btns">
+        <a href="#booking" class="btn-dark">Book a Free Session</a>
+        <a href="#services" class="btn-ring">See What I Offer</a>
+      </div>
+      <div class="proof-strip">
+        <div class="proof-item"><span class="proof-icon">⭐</span><span class="proof-text">5-Star Rated</span></div>
+        <div class="proof-sep"></div>
+        <div class="proof-item"><span class="proof-icon">📍</span><span class="proof-text">Denver, CO</span></div>
+        <div class="proof-sep"></div>
+        <div class="proof-item"><span class="proof-icon">🎯</span><span class="proof-text">Results-Focused</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="id-card">
+        <div class="id-top">
+          <div class="id-avatar">D</div>
+          <div class="id-name">Dustin Mac</div>
+          <div class="id-role">Anxiety Coach · Denver, CO</div>
+        </div>
+        <div class="id-body">
+          <div class="id-stat-row">
+            <div class="id-stat"><div class="id-stat-val">5★</div><div class="id-stat-label">Google Rating</div></div>
+            <div class="id-stat"><div class="id-stat-val">DEN</div><div class="id-stat-label">Denver Based</div></div>
+          </div>
+          <div class="slot-head">Open Sessions</div>
+          <div class="id-slot"><span class="id-slot-time">Mon · 9:00 AM</span><span class="id-open">OPEN</span></div>
+          <div class="id-slot"><span class="id-slot-time">Wed · 11:00 AM</span><span class="id-open">OPEN</span></div>
+          <div class="id-slot"><span class="id-slot-time">Thu · 3:00 PM</span><span class="id-full">FILLED</span></div>
+          <div class="id-slot"><span class="id-slot-time">Sat · 10:00 AM</span><span class="id-open">OPEN</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story-section" id="about">
+  <div class="story-inner">
+    <div>
+      <div class="story-label">The Dustin Mac Way</div>
+      <h2 class="story-title">Real Talk.<br/>Real Tools.<br/>Real Change.</h2>
+      <p class="story-text">Dustin's coaching isn't about vague advice or endless journaling. It's direct, practical, and built around what actually works — because anxiety doesn't need more theory, it needs action.</p>
+      <div class="story-points">
+        <div class="story-point"><div class="sp-bullet">✓</div>Cut through the overthinking and get clarity fast</div>
+        <div class="story-point"><div class="sp-bullet">✓</div>Build real-world tools you can use immediately</div>
+        <div class="story-point"><div class="sp-bullet">✓</div>Weekly sessions with direct, honest feedback</div>
+        <div class="story-point"><div class="sp-bullet">✓</div>No fluff — just strategies that move the needle</div>
+      </div>
+    </div>
+    <div class="story-right">
+      <div class="story-card"><div class="story-card-icon">🧠</div><h4>Cognitive Tools</h4><p>Rewire the thought loops keeping you stuck in anxiety mode.</p></div>
+      <div class="story-card"><div class="story-card-icon">⚡</div><h4>Action-Based</h4><p>Every session ends with clear next steps — not more homework.</p></div>
+      <div class="story-card"><div class="story-card-icon">🎯</div><h4>Goal-Focused</h4><p>We work backwards from where you want to be, then build the path.</p></div>
+      <div class="story-card"><div class="story-card-icon">🤝</div><h4>Real Accountability</h4><p>Dustin keeps you honest and on track between sessions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+  <div class="section-label">What I Offer</div>
+  <h2 class="section-title">Programs That<br/>Get Results</h2>
+  <p class="section-sub">Every program is built around your specific situation — no templates, no cookie-cutter plans.</p>
+  <div class="svc-grid">
+    <div class="svc-card">
+      <div class="svc-num">01 / FREE</div>
+      <h3>Discovery Session</h3>
+      <p>A straight-talking 30-minute call to understand what you're dealing with and what coaching with Dustin looks like.</p>
+      <div class="svc-price">FREE <span>/ 30 min</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02 / COACHING</div>
+      <h3>1-on-1 Sessions</h3>
+      <p>Weekly private coaching with Dustin — direct, practical, and fully focused on breaking your anxiety patterns for good.</p>
+      <div class="svc-price">$125 <span>/ month</span></div>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03 / INTENSIVE</div>
+      <h3>90-Day Breakthrough</h3>
+      <p>Three months of deep-work coaching with bi-weekly calls, a custom action plan, and full accountability from Dustin.</p>
+      <div class="svc-price">$330 <span>/ month</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking-section" id="booking">
+  <div class="booking-inner">
+    <div class="booking-left">
+      <div class="section-label">Ready to Start?</div>
+      <h2>Book Your Free<br/>Discovery Session</h2>
+      <p>Pick a time that works for you. Dustin will confirm within a few hours and you'll get everything you need to prepare.</p>
+      <div class="perks">
+        <div class="perk"><div class="perk-dot"></div>Confirmation email sent instantly</div>
+        <div class="perk"><div class="perk-dot"></div>Reminder 24 hours before your session</div>
+        <div class="perk"><div class="perk-dot"></div>Easy to reschedule if needed</div>
+        <div class="perk"><div class="perk-dot"></div>First session is always free</div>
+      </div>
+    </div>
+    <div class="booking-form">
+      <h3>Request a Session</h3>
+      <p class="sub">Dustin will confirm your booking within a few hours.</p>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name"/>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Email</label>
+          <input type="email" placeholder="you@email.com"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+1 (555) 000-0000"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Program</label>
+        <select>
+          <option>Free Discovery Session (30 min)</option>
+          <option>1-on-1 Coaching Sessions</option>
+          <option>90-Day Breakthrough Program</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date"/>
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select>
+            <option>8:00 AM</option>
+            <option>9:00 AM</option>
+            <option>10:00 AM</option>
+            <option>11:00 AM</option>
+            <option>12:00 PM</option>
+            <option>2:00 PM</option>
+            <option>3:00 PM</option>
+            <option>5:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <button class="submit-btn" onclick="handleSubmit()">Book My Free Session →</button>
+      <p class="form-note">You'll hear back from Dustin within a few hours.</p>
+      <div class="success-msg" id="successMsg">✅ Request received! Dustin will confirm your session shortly.</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="section-label">What Clients Say</div>
+  <h2 class="section-title">Results That<br/>Speak for Themselves</h2>
+  <p class="section-sub" style="margin-bottom:44px;">Real feedback from people who decided to stop surviving and start living.</p>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="stars">★★★★★</div>
+      <p>"Dustin is refreshingly direct. No nonsense, no fluff — just practical tools that worked immediately. My anxiety went from running my life to being a minor inconvenience."</p>
+      <div class="reviewer"><div class="rev-av">TW</div><div><div class="rev-name">Tyler W.</div><div class="rev-loc">Denver, CO</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="stars">★★★★★</div>
+      <p>"I tried therapy for years with no real results. Three months with Dustin and I finally feel like I have control again. His approach is completely different — and it works."</p>
+      <div class="reviewer"><div class="rev-av">CK</div><div><div class="rev-name">Chelsea K.</div><div class="rev-loc">Aurora, CO</div></div></div>
+    </div>
+    <div class="rev-card">
+      <div class="stars">★★★★★</div>
+      <p>"Best investment I've made in my mental health. Dustin holds you accountable in the best way and genuinely cares about your progress. Highly recommend."</p>
+      <div class="reviewer"><div class="rev-av">BM</div><div><div class="rev-name">Brian M.</div><div class="rev-loc">Denver, CO</div></div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">The<span>Dustin</span>Mac</div>
+  <p>© 2025 TheDustinMac · Anxiety Coaching · Denver, CO</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#booking">Book Now</a>
+    <a href="#reviews">Reviews</a>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit() {
+    const btn = document.querySelector('.submit-btn');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Request Sent ✓';
+      document.getElementById('successMsg').style.display = 'block';
+    }, 1000);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
